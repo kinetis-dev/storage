@@ -12,7 +12,7 @@ use League\Flysystem\FilesystemOperator;
 /**
  * Declared via `extra.kinetis`: with `FILESYSTEM_DRIVER` set, binds
  * {@see FilesystemOperator} so a controller or job can constructor-inject
- * it with nothing else to register. Unset means inert — the same
+ * it with nothing else to register. Unset means inert, the same
  * convention as kinetis/persistence's DB_CONNECTION.
  *
  * FilesystemFactory keeps its own `local` default for a direct call;

@@ -44,7 +44,7 @@ final class AmpFileAdapterTest extends TestCase
      * One driver for the whole class, so the worker pool behind
      * Amp\File\createDefaultDriver() is started once rather than per
      * test. Built directly rather than through Amp\File\filesystem(),
-     * which caches a positive status per path — see FilesystemFactory.
+     * which caches a positive status per path; see FilesystemFactory.
      */
     private static ?AmpFilesystem $filesystem = null;
 
@@ -52,7 +52,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * A sibling directory, outside $root, that the symlink tests below
-     * point a link at — the thing $root is supposed to be a boundary
+     * point a link at: the thing $root is supposed to be a boundary
      * against reaching.
      */
     private string $outside;
@@ -97,7 +97,7 @@ final class AmpFileAdapterTest extends TestCase
     /**
      * Symlink-safe: a symlink entry is unlink()'d directly, never
      * followed via is_dir() (which, unlike this class's own
-     * Filesystem::isSymlink(), does follow) — the exact distinction the
+     * Filesystem::isSymlink(), does follow), the exact distinction the
      * policy this file tests is built around.
      */
     private function removeDirectory(string $path): void
@@ -131,7 +131,7 @@ final class AmpFileAdapterTest extends TestCase
         rmdir($path);
     }
 
-    /** Non-empty and binary — null bytes and non-ASCII bytes included, not a trivial "x". */
+    /** Non-empty and binary: null bytes and non-ASCII bytes included, not a trivial "x". */
     private static function binaryContent(): string
     {
         return "\x00\x01\xFF\xFEbinary payload\xDE\xAD\xBE\xEF" . str_repeat('y', 500);
@@ -139,7 +139,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * Every entry directly under $root, dot entries excluded but
-     * dotfiles included — a staging directory is a dotfile, so this is
+     * dotfiles included. A staging directory is a dotfile, so this is
      * what proves one did not survive a failed publication.
      *
      * @return list<string>
@@ -154,7 +154,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * The mode a brand-new file lands on under this test run's own
-     * umask, observed rather than computed — umask() can only be read
+     * umask, observed rather than computed: umask() can only be read
      * in PHP by setting it and setting it back, and the value that
      * matters here is the one the filesystem actually produces.
      * Written outside $root so it never shows up in rootEntries().
@@ -392,7 +392,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * With no mode requested, the destination lands on the mode a new
-     * file gets here anyway — not the source's own. Asserting the
+     * file gets here anyway, not the source's own. Asserting the
      * destination's mode differs from the source's unusual 0600 is what
      * proves retention was skipped, without pinning a "default" that
      * depends on the umask this test runs under.
@@ -464,7 +464,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * createDirectory() reads `visibility` first and falls back to
-     * `directory_visibility` — a call naming one directory means that
+     * `directory_visibility`; a call naming one directory means that
      * directory, whichever key it reached for.
      */
     public function test_create_directory_reads_visibility_first_and_directory_visibility_second(): void
@@ -478,7 +478,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * A garbage visibility is a pure string-to-int conversion failure,
-     * so it escapes as itself and the tree is left exactly as it was —
+     * so it escapes as itself and the tree is left exactly as it was:
      * no staging directory, no truncated destination.
      */
     public function test_write_lets_an_invalid_explicit_visibility_escape_as_itself(): void
@@ -516,7 +516,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * The staged file lives inside a 0700 directory beside the
-     * destination, never at the destination itself — the window this
+     * destination, never at the destination itself: the window this
      * structure exists to close, since a file created in a directory
      * others can read can be opened before any chmod reaches it, and
      * that descriptor survives every later permission change.
@@ -722,7 +722,7 @@ final class AmpFileAdapterTest extends TestCase
     }
 
     /**
-     * The check is on length, so a body that lands whole passes it —
+     * The check is on length, so a body that lands whole passes it,
      * proving the check is a real comparison rather than a constant
      * rejection, across a body large enough to reach the staged handle
      * in several chunks.
@@ -763,7 +763,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * copy() reads the source in bounded chunks, so a body spanning
-     * several of them arrives whole and is counted whole — the staged
+     * several of them arrives whole and is counted whole; the staged
      * length check would reject it otherwise.
      */
     public function test_copy_publishes_a_body_spanning_several_chunks(): void
@@ -834,9 +834,9 @@ final class AmpFileAdapterTest extends TestCase
     }
 
     /**
-     * 0640 is a real, restrictive, non-canonical mode — neither
+     * 0640 is a real, restrictive, non-canonical mode (neither
      * PortableVisibilityConverter::filePublic (0644) nor filePrivate
-     * (0600) — so reading it back and reapplying the result would
+     * (0600)), so reading it back and reapplying the result would
      * canonicalize it to 0644, broadening the file with no request to
      * do so. No visibility step runs for an identical path, and
      * retain_visibility is never consulted there either.
@@ -856,7 +856,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * FAIL and IGNORE are resolved by Filesystem::copy() itself and
-     * never reach the adapter — so even an explicit visibility in the
+     * never reach the adapter, so even an explicit visibility in the
      * same call must have no effect.
      */
     public function test_copying_a_file_onto_itself_with_the_fail_strategy_throws_and_leaves_it_untouched(): void
@@ -1087,7 +1087,7 @@ final class AmpFileAdapterTest extends TestCase
 
     /**
      * A symlink discovered partway through a directory's real entries
-     * must not leave the entries visited earlier already deleted —
+     * must not leave the entries visited earlier already deleted:
      * deleteDirectory() plans the whole subtree before deleting
      * anything, so this does not depend on which order the filesystem
      * happens to list entries in.
@@ -1095,7 +1095,7 @@ final class AmpFileAdapterTest extends TestCase
     public function test_deleting_a_directory_with_a_symlink_leaves_every_other_entry_intact(): void
     {
         // Amp\File's blocking driver lists entries via scandir(), which
-        // sorts alphabetically by default — the safe entries are named
+        // sorts alphabetically by default; the safe entries are named
         // to sort *before* the symlink specifically so this exercises
         // the real hazard (entries a combined walk-and-delete pass would
         // have already deleted before reaching the symlink), rather than

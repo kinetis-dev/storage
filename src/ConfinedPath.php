@@ -21,7 +21,7 @@ use League\Flysystem\PathTraversalDetected;
  * - A `..` segment anywhere throws
  *   League\Flysystem\PathTraversalDetected: `../etc/passwd`, and equally
  *   `a/../../etc/passwd`, whose traversal only leaves the root on its
- *   second `..`. Refused rather than resolved — a resolved path is a
+ *   second `..`. Refused rather than resolved: a resolved path is a
  *   different path from the one the caller wrote, and confinement that
  *   rests on a rewrite is only as sound as the rewrite.
  * - A control byte (NUL through 0x1F, and 0x7F) throws
@@ -90,7 +90,7 @@ final readonly class ConfinedPath
 
     /**
      * Whether this path names the root itself rather than anything
-     * below it — true for every spelling that leaves no segment behind:
+     * below it: true for every spelling that leaves no segment behind:
      * `''`, `.`, `/`, `//`, `/.`, `./`, `/./`. A listing or an
      * existence check asks a legitimate question of that location; a
      * publication has no file to name there, so AmpFileAdapter refuses

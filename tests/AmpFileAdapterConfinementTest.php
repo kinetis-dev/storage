@@ -43,7 +43,7 @@ use function Amp\File\filesystem;
  *
  * Two adapters appear here. One runs against a real temporary root, for
  * the claims that are about what lands on disk. The other runs against
- * RecordingFilesystemDriver, which reaches no filesystem — the only way
+ * RecordingFilesystemDriver, which reaches no filesystem, the only way
  * to prove that a refused path costs zero filesystem calls, and the only
  * way to make each of getStatus/getLinkStatus/listFiles fail on demand
  * for every operation in turn.
@@ -107,7 +107,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
 
     /**
      * The mode a directory lands on once this deployment's umask has
-     * been applied to $requested — mkdir(2) only ever clears bits, and
+     * been applied to $requested; mkdir(2) only ever clears bits, and
      * umask() called with no argument reports the current value without
      * changing it.
      */
@@ -358,7 +358,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
 
     /**
      * The destination is confined on its own terms, before either
-     * operand is walked — so a refused destination costs no filesystem
+     * operand is walked, so a refused destination costs no filesystem
      * call either, even though the source beside it was admissible.
      *
      * @param Closure(AmpFileAdapter, string, string): void $operation
@@ -594,7 +594,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
 
     /**
      * The root holds no file to publish over, and staging one there
-     * would build the private directory in $root's own parent — outside
+     * would build the private directory in $root's own parent, outside
      * the tree. Every spelling of it is refused as the operation's own
      * failure, before any filesystem call: the source is never walked,
      * no parent is created, and no staging directory is made anywhere.
@@ -624,7 +624,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
 
     /**
      * The refusal lands before the body is read, so a caller's resource
-     * is handed back exactly as it was given — nothing consumed, and
+     * is handed back exactly as it was given: nothing consumed, and
      * the position they set still theirs to reuse.
      */
     public function test_a_refused_root_destination_consumes_nothing_from_the_source_stream(): void
@@ -835,7 +835,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
 
     /**
      * A failure that lands after entries have already been yielded is
-     * still mapped — the catch runs inside the generator, so it is still
+     * still mapped: the catch runs inside the generator, so it is still
      * on the stack when the walk fails three directories in.
      */
     public function test_a_listing_that_fails_partway_through_iteration_is_still_mapped(): void
@@ -863,7 +863,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
      * Called directly, the adapter reports the policy outcome itself.
      * Behind a League\Flysystem\FilesystemOperator the same walk arrives
      * as UnableToListContents, because Filesystem::listContents() wraps
-     * every Throwable its own iteration sees — both are correct, and
+     * every Throwable its own iteration sees. Both are correct, and
      * which one a caller catches depends on which object they hold.
      */
     public function test_a_symlink_found_while_listing_keeps_its_type_for_a_direct_adapter_caller(): void
@@ -899,7 +899,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
     }
 
     /**
-     * A directory moved private lands on 0700, not a file's 0600 —
+     * A directory moved private lands on 0700, not a file's 0600,
      * which would leave its own contents unreachable, since a directory
      * needs its execute bit to be entered at all.
      */
@@ -925,7 +925,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
     /**
      * The visibility is converted before a parent is created or anything
      * is renamed, so a garbage value leaves the tree exactly as it found
-     * it — and escapes as InvalidVisibilityProvided rather than being
+     * it, and escapes as InvalidVisibilityProvided rather than being
      * relabeled as a move failure it isn't.
      */
     public function test_move_with_an_invalid_visibility_mutates_nothing_at_all(): void
@@ -984,7 +984,7 @@ final class AmpFileAdapterConfinementTest extends TestCase
     }
 
     /**
-     * A `visibility` on a write names the file, not the tree above it —
+     * A `visibility` on a write names the file, not the tree above it:
      * a parent built on the way to it takes the converter's default, and
      * only `directory_visibility` moves it.
      */

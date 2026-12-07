@@ -32,7 +32,7 @@ final class AmpFileAdapterStagingNamespaceTest extends TestCase
     /** Written out rather than generated, to pin the grammar itself. */
     private const string STAGING = '.kinetis-stage.0123456789abcdef0123456789abcdef';
 
-    /** One driver for the whole class — see AmpFileAdapterTest. */
+    /** One driver for the whole class; see AmpFileAdapterTest. */
     private static ?AmpFilesystem $filesystem = null;
 
     private string $root;

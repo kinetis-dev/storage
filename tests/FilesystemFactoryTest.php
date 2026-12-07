@@ -19,7 +19,7 @@ final class FilesystemFactoryTest extends TestCase
     /**
      * Every filesystem this class builds, held for the run. Each one
      * owns its driver and, without ext-uv or ext-eio, that driver's pool
-     * of worker processes — dropping one mid-run kills its workers
+     * of worker processes, and dropping one mid-run kills its workers
      * outright, which a deployment building one per process or thread
      * never does.
      *

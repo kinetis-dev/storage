@@ -57,8 +57,8 @@ use function Amp\ByteStream\pipe;
  * relative to the worker's working directory. A root of '/' is valid,
  * and so is the empty logical path, which names $root itself.
  *
- * Every operand of every operation — both sides of move() and copy()
- * included — is admitted through ConfinedPath::from() before a location
+ * Every operand of every operation (both sides of move() and copy()
+ * included) is admitted through ConfinedPath::from() before a location
  * is built from it, so a `..` segment, a control byte or a backslash
  * never reaches a filesystem call. The check lives here rather than in
  * front of the adapter because this class is public and documented for
@@ -114,7 +114,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     /**
      * How much writeStream() reads from the caller's resource, and
      * copy() from the source handle, per chunk. Each chunk is one
-     * driver write — and, for copy(), one driver read as well — which
+     * driver write (and, for copy(), one driver read as well), which
      * under the worker-pool driver is an IPC round trip apiece, so the
      * 8 KiB Amp\ByteStream defaults to would cost thousands of them for
      * an ordinary upload.
@@ -132,7 +132,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     private MimeTypeDetector $mimeTypeDetector;
 
     /**
-     * $root with any trailing separator stripped — the prefix every
+     * $root with any trailing separator stripped: the prefix every
      * location is built on and the point every symlink check walks down
      * from. Never itself checked: it is operator-configured
      * (FILESYSTEM_ROOT), the same trust boundary every other
@@ -269,7 +269,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * The caller's resource's current blocking mode, or null when the
-     * stream does not report one — a wrapper is free to omit the key,
+     * stream does not report one. A wrapper is free to omit the key,
      * and a mode that was never observed is not one to restore.
      * php://temp is such a wrapper, so the metadata is read as the
      * open-ended array it is.
@@ -287,7 +287,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * The concrete mode an explicit visibility maps to, or null when
-     * the call requested none — which publish() reads as "publish at
+     * the call requested none, which publish() reads as "publish at
      * the mode this path would have had anyway".
      */
     private function explicitFileMode(Config $config): ?int
@@ -318,8 +318,8 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * a resource.
      *
      * The three native calls sit inside a boundary of their own,
-     * because a failure they report as a warning — a full or unwritable
-     * spill disk above all — becomes a throw under an application error
+     * because a failure they report as a warning (a full or unwritable
+     * spill disk above all) becomes a throw under an application error
      * handler that converts warnings, which would otherwise leave this
      * method as something other than the UnableToReadFile its interface
      * declares, with the temporary resource still open.
@@ -420,7 +420,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     }
 
     /**
-     * File-only by contract, not by this class's choice —
+     * File-only by contract, not by this class's choice:
      * League\Flysystem\FilesystemAdapter::visibility() is declared to
      * return FileAttributes.
      */
@@ -502,7 +502,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     }
 
     /**
-     * A generator, so nothing here runs until the caller iterates —
+     * A generator, so nothing here runs until the caller iterates,
      * which is why the boundary is inside the method body. A driver
      * failure on the tenth directory reaches the caller as
      * UnableToListContents just as one on the first does.
@@ -603,7 +603,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     /**
      * Streams $source into a staged file inside a private directory
      * beside the destination and renames it over $to only once the
-     * whole copy has succeeded — publish() holds the publication and
+     * whole copy has succeeded; publish() holds the publication and
      * failure guarantees copy() shares with write() and writeStream().
      *
      * What the destination is published at: an explicit visibility
@@ -666,8 +666,8 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     /**
      * The mode a retaining copy publishes: the source's own visibility,
      * round-tripped through the converter so the destination lands on
-     * the canonical mode for that visibility — the same value
-     * setVisibility() would produce — rather than an arbitrary source
+     * the canonical mode for that visibility (the same value
+     * setVisibility() would produce) rather than an arbitrary source
      * mode this adapter never promises to reproduce.
      *
      * A source whose mode the filesystem cannot report fails the copy.
@@ -727,7 +727,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
             $publicPath = $logical === '' ? $name : $logical . '/' . $name;
 
             // $location itself was already established non-symlink by
-            // the caller — checking only the entry is what makes this
+            // the caller. Checking only the entry is what makes this
             // cheap at any depth while still catching a symlink
             // introduced anywhere in the tree, and never descending
             // into or reporting on one, which also rules out a cycle.
@@ -755,7 +755,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     }
 
     /**
-     * Deletion is split into two passes — plan, then execute — so that
+     * Deletion is split into two passes (plan, then execute) so that
      * a symlink anywhere in the tree is a no-op rather than a partial
      * delete: a single combined pass throws the moment it hits one, by
      * which time every safe sibling visited earlier is already gone.
@@ -778,7 +778,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
             $this->filesystem->deleteFile($file);
         }
 
-        // Deepest directories first — planRecursiveDeletion() appends a
+        // Deepest directories first: planRecursiveDeletion() appends a
         // directory only after every one of its children, so this order
         // never asks deleteDirectory() to remove a directory that still
         // holds something.
@@ -790,7 +790,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
     /**
      * Walks $location's whole subtree and returns every file and
      * directory it holds, throwing SymbolicLinkEncountered the moment
-     * any entry anywhere in it is a symlink — before anything has been
+     * any entry anywhere in it is a symlink, before anything has been
      * deleted.
      *
      * Every entry, a staging directory hidden from listContents()
@@ -828,7 +828,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * Builds $to's new content inside a private staging directory and
-     * renames it into place — the single publication path write(),
+     * renames it into place: the single publication path write(),
      * writeStream() and copy() share. {doc}`appendix-storage` states the sequence
      * and the guarantees that follow from it; two things hold it
      * together here.
@@ -854,7 +854,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * only the handles it opens itself.
      *
      * @param ?int $mode the mode to publish with, or null for the mode
-     *   this path would have had anyway — see publicationMode()
+     *   this path would have had anyway; see publicationMode()
      * @param Closure(File): int $fill returns the byte count it wrote
      */
     private function publish(string $to, ?int $mode, Config $config, Closure $fill): void
@@ -903,7 +903,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * Amp\File\File::write() returns nothing and is not required to
      * have stored what it accepted, so the closed file's length is read
      * back and compared. A length the filesystem cannot report fails the
-     * publication too — unknown is never treated as correct.
+     * publication too: unknown is never treated as correct.
      */
     private function assertStagedLength(string $staged, int $written): void
     {
@@ -924,7 +924,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * $to already carries if it exists, so a replacement neither widens
      * nor narrows what it replaced. Null when $to does not exist or
      * reports no mode, which leaves the staged file at the mode its own
-     * creation produced — this deployment's umask default.
+     * creation produced, this deployment's umask default.
      */
     private function publicationMode(string $to): ?int
     {
@@ -937,7 +937,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * Creates the directories $location needs to exist under, if they
      * do not already. Never undone by a caller that later fails: a
      * directory is shared state, and a concurrent call may already be
-     * publishing into one this call happened to create — which is why
+     * publishing into one this call happened to create, which is why
      * publish()'s failure guarantee excludes these and only these.
      */
     private function ensureParentDirectoryExists(string $location, Config $config): void
@@ -953,7 +953,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * The mode createDirectory() applies to the directory a caller
-     * named: `visibility` first, `directory_visibility` second — the
+     * named: `visibility` first, `directory_visibility` second, the
      * precedence Flysystem's own local adapter uses for the same call,
      * since a caller naming one directory means that directory
      * whichever of the two keys they reached for.
@@ -971,7 +971,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * The mode a parent directory built on the way to a file lands on:
      * `directory_visibility` only, never `visibility`. A `visibility`
      * on a write, copy or move names the file that call publishes, and
-     * a private file does not ask for a private directory above it — a
+     * a private file does not ask for a private directory above it; a
      * 0700 parent created that way would also cut off every sibling
      * already published there under a different call's options.
      */
@@ -1004,7 +1004,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * Removes an emptied staging directory, best-effort for the same
-     * reason — and rmdir(2) refuses a directory that still holds
+     * reason, and rmdir(2) refuses a directory that still holds
      * anything, so a staged file that could not be removed leaves its
      * directory in place rather than taking a still-present file down
      * with it silently.
@@ -1035,7 +1035,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
      * location to act on.
      *
      * @throws PathTraversalDetected|CorruptedPathDetected when $path is
-     *   not confined — see ConfinedPath
+     *   not confined; see ConfinedPath
      * @throws SymbolicLinkEncountered when a component is a symlink
      */
     private function confinedLocation(string $path): string
@@ -1048,7 +1048,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * The preamble a single-operand publication runs instead, returning
-     * null for a destination naming $root itself — the one outcome this
+     * null for a destination naming $root itself, the one outcome this
      * preamble cannot name, since write() reports it as an
      * UnableToWriteFile while move() and copy() report their own types.
      * The decision needs nothing but the confined path's own segments,
@@ -1117,7 +1117,7 @@ final readonly class AmpFileAdapter implements FilesystemAdapter
 
     /**
      * @throws SymbolicLinkEncountered when any component of $path is a
-     *   symlink — see this class's own docblock for the policy and its
+     *   symlink; see this class's own docblock for the policy and its
      *   one disclosed limitation.
      */
     private function assertNoSymlinkBelowRoot(ConfinedPath $path): void

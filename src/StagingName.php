@@ -12,7 +12,7 @@ namespace Kinetis\Storage;
  * Generation and matching sit together, so a name this adapter produces
  * is exactly the name listContents() hides and ConfinedPath refuses.
  * The match is the whole name, which leaves every other one a caller's
- * own — `.htaccess`, `.kinetis-stage`, the prefix with a shorter,
+ * own: `.htaccess`, `.kinetis-stage`, the prefix with a shorter,
  * longer, uppercase or non-hexadecimal tail.
  *
  * @internal to kinetis/storage

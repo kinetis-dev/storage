@@ -15,7 +15,7 @@ use IteratorAggregate;
 
 /**
  * A real Amp\File\File decorator delegating every call to a real handle
- * except write(), which carries the enclosing driver's two write seams —
+ * except write(), which carries the enclosing driver's two write seams;
  * File itself has no injectable constructor the way
  * Amp\File\Filesystem does. Both are read through the driver rather than
  * copied at construction, so a test can set either after the handle is
@@ -31,8 +31,8 @@ use IteratorAggregate;
  *   false, so an ordinary short write against a full disk or a quota
  *   looks exactly like a complete one to every caller.
  *
- * File extends Amp\ByteStream\ReadableStream, which extends Traversable
- * — a bare interface with no methods of its own, but PHP still requires
+ * File extends Amp\ByteStream\ReadableStream, which extends Traversable,
+ * a bare interface with no methods of its own, but PHP still requires
  * any concrete class satisfying it to directly implement Iterator or
  * IteratorAggregate. \IteratorAggregate + ReadableStreamIteratorAggregate
  * is the same mechanism every real amphp/file File implementation uses
@@ -135,7 +135,7 @@ final class SelectivelyFailingFile implements File, IteratorAggregate
             $this->passThroughUpTo($bytes, $dropLimit, $this->bytesDropped);
 
             // Returns as though everything landed. No exception, no
-            // return value to inspect — the caller has no way to know.
+            // return value to inspect: the caller has no way to know.
             return;
         }
 

@@ -9,7 +9,7 @@ use RuntimeException;
 
 /**
  * A caller's path carried a segment matching Kinetis\Storage\StagingName's
- * grammar — the private directory AmpFileAdapter publishes through, the
+ * grammar: the private directory AmpFileAdapter publishes through, the
  * one name kinetis/storage keeps for itself. Every operation refuses such
  * a path, from ConfinedPath, before any filesystem call is made.
  *
@@ -20,6 +20,6 @@ final class ReservedPathDetected extends RuntimeException implements FilesystemE
 {
     public static function forPath(string $path, string $segment): self
     {
-        return new self("Reserved path detected: {$path} — the segment \"{$segment}\" is a staging directory name kinetis/storage reserves.");
+        return new self("Reserved path detected: {$path}. The segment \"{$segment}\" is a staging directory name kinetis/storage reserves.");
     }
 }

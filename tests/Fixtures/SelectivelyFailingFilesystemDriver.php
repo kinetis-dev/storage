@@ -45,7 +45,7 @@ final class SelectivelyFailingFilesystemDriver implements FilesystemDriver
 
     /**
      * Fails the wrapped handle's write() only once this many bytes have
-     * already reached the real file — a partial write, the shape a body
+     * already reached the real file: a partial write, the shape a body
      * that stops halfway actually has. Null leaves write() alone.
      */
     public ?int $failWriteAfterBytes = null;
@@ -60,7 +60,7 @@ final class SelectivelyFailingFilesystemDriver implements FilesystemDriver
 
     /**
      * Thrown from move() instead of the FilesystemException $failMove
-     * produces — the seam for a failure type outside what the adapter's
+     * produces: the seam for a failure type outside what the adapter's
      * boundary translates.
      */
     public ?Throwable $moveThrows = null;

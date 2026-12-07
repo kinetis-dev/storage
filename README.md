@@ -23,7 +23,7 @@ API-first applications, developed in the
 [kinetis-dev/kinetis](https://github.com/kinetis-dev/kinetis) monorepo.
 
 Read, write, delete, and list files against `League\Flysystem`'s
-`FilesystemOperator` interface — swappable to a different backend with no
+`FilesystemOperator` interface, swappable to a different backend with no
 application-code changes. Local storage is Kinetis's own backend,
 `Amp\File`-backed rather than Flysystem's own local adapter, so a driver
 call suspends the calling Fiber instead of blocking the whole worker
@@ -45,7 +45,7 @@ $storage->delete('avatars/user-42.png');
 ```
 
 Every path is confined to `FILESYSTEM_ROOT` before it becomes a
-filesystem location — a `..` segment, a control byte or a backslash is
+filesystem location: a `..` segment, a control byte or a backslash is
 refused with no filesystem call made, on both operands of a `move()` or
 a `copy()`, and so is a write whose destination names the root itself.
 `write()`, `writeStream()` and `copy()` build the new file in a private
@@ -54,7 +54,7 @@ stored length matches, so a reader sees the whole old file or the whole
 new one and a call that fails before that rename leaves the destination
 as it was. A failed publication reports the operation's declared
 `League\Flysystem\UnableTo*` failure, and a failure reported by the
-rename itself leaves the outcome unknown — the adapter reports what the
+rename itself leaves the outcome unknown. The adapter reports what the
 call answered, and a lost answer is not a rename that did not happen.
 Retrying is safe where this caller is the only writer to that path;
 where writers compete for one, serializing ownership of it is the
@@ -91,7 +91,7 @@ is scoped.
 | `FILESYSTEM_DRIVER` | *(unset)* | `local`, or `s3` (needs [`kinetis/storage-s3`](https://github.com/kinetis-dev/storage-s3)). Unset binds nothing; `FilesystemFactory::fromConfig()`, called directly, falls back to `local`. |
 | `FILESYSTEM_ROOT` | *(required for local)* | Local disk root path. Must be non-empty; `/` is valid. |
 
-Scoped keys follow the named-connection convention — the connection
+Scoped keys follow the named-connection convention: the connection
 name inserts after the first segment: `FILESYSTEM_ROOT` + `uploads` → `FILESYSTEM_UPLOADS_ROOT`.
 Full reference across every package:
 [kinetis.dev/docs/config.html](https://kinetis.dev/docs/config.html).
@@ -107,4 +107,4 @@ Requires PHP 8.4 or 8.5 and [`kinetis/framework`](https://github.com/kinetis-dev
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).

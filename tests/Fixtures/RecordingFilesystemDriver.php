@@ -16,7 +16,7 @@ use Amp\File\FilesystemException;
  *
  * Two things need exactly this rather than
  * SelectivelyFailingFilesystemDriver's real-driver decoration. A
- * rejection test's claim is that *no* call was made — provable only
+ * rejection test's claim is that *no* call was made, provable only
  * against a driver that would have recorded one. And the status/lstat/
  * list failure matrix needs each of those methods to fail on demand for
  * every operation in turn, which a real driver cannot be asked to do
@@ -54,7 +54,7 @@ final class RecordingFilesystemDriver implements FilesystemDriver
     public array $directories = [];
 
     /**
-     * Paths that have no status at all — getStatus()/getLinkStatus()
+     * Paths that have no status at all: getStatus()/getLinkStatus()
      * report null for them, the shape a missing path has.
      *
      * @var list<string>
