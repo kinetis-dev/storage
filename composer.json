@@ -20,7 +20,7 @@
         "infection/infection": "^0.35.15",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^13.5.1",
-        "vimeo/psalm": "^7.29.0"
+        "vimeo/psalm": "^7.35.0"
     },
     "suggest": {
         "ext-uv": "An OS-native amphp/file driver. Without it (or ext-eio) every filesystem call is an IPC round trip to a pool of worker processes, one pool per filesystem instance built.",
