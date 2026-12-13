@@ -11,16 +11,16 @@
     "require": {
         "php": ">=8.4 <8.6",
         "kinetis/framework": "dev-main",
-        "league/flysystem": "^3.35.3",
+        "league/flysystem": "^3.36.0",
         "league/mime-type-detection": "^1.17.0",
         "amphp/file": "^4.0.0",
-        "amphp/byte-stream": "^2.1.2"
+        "amphp/byte-stream": "^2.1.4"
     },
     "require-dev": {
         "infection/infection": "^0.35.15",
         "phpstan/phpstan": "^2.4.0",
-        "phpunit/phpunit": "^13.5.1",
-        "vimeo/psalm": "^7.35.0"
+        "phpunit/phpunit": "^13.5.2",
+        "vimeo/psalm": "^7.38.0"
     },
     "suggest": {
         "ext-uv": "An OS-native amphp/file driver. Without it (or ext-eio) every filesystem call is an IPC round trip to a pool of worker processes, one pool per filesystem instance built.",
