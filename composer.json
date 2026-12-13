@@ -9,7 +9,7 @@
         }
     ],
     "require": {
-        "php": ">=8.4 <8.6",
+        "php": ">=8.5 <8.7",
         "kinetis/framework": "dev-main",
         "league/flysystem": "^3.36.0",
         "league/mime-type-detection": "^1.17.0",
